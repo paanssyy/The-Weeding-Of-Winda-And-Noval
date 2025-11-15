@@ -1,0 +1,452 @@
+/* =================================== */
+/* Pengaturan Dasar & Font      */
+/* =================================== */
+
+/* Import Font dari Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:wght@400;700&display=swap');
+
+/* Reset CSS Dasar */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Playfair Display', serif; /* Font serif untuk teks utama */
+    background-color: #FDFBF5; /* Warna putih gading / beige */
+    color: #333; /* Warna teks gelap */
+    line-height: 1.7;
+}
+
+/* Kelas utilitas untuk font script */
+.script-font {
+    font-family: 'Dancing Script', cursive;
+    font-weight: 700;
+    font-size: 3rem; /* 48px */
+    color: #222;
+    margin-bottom: 1rem;
+}
+
+section {
+    padding: 4rem 2rem; /* Jarak 64px atas/bawah, 32px kiri/kanan */
+    text-align: center;
+    max-width: 1200px;
+    margin: 0 auto; /* Pusatkan konten section */
+}
+
+/* =================================== */
+/* 1. Hero Slider (Bagian Atas) */
+/* =================================== */
+.hero-slider {
+    position: relative;
+    height: 100vh; /* Setinggi layar penuh */
+    overflow: hidden; /* Sembunyikan bagian slide yang berlebih */
+    background-color: #333; /* Fallback jika gambar error */
+}
+
+/* Ganti 'hero-1.jpg' dst. dengan nama file Anda */
+#slide-1 { background-image: url('assets/images/BagianAtas(1).JPG'); }
+#slide-2 { background-image: url('assets/images/BagianAtas(2).JPG'); }
+#slide-3 { background-image: url('assets/images/BagianAtas(3).JPG'); }
+
+.hero-slider .slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transition: opacity 1.5s ease-in-out; /* Animasi fade */
+    
+    /* Filter gelap agar teks terbaca */
+    filter: brightness(0.6);
+}
+
+.hero-slider .slide.active {
+    opacity: 1; /* Tampilkan slide yang aktif */
+}
+
+.hero-slider .hero-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    color: white;
+    text-align: center;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.hero-slider .hero-text h1 {
+    font-size: 3.5rem;
+    margin: 0.5rem 0;
+}
+
+.hero-slider .hero-text p {
+    font-size: 1.25rem;
+}
+
+.hero-slider .hero-text .script-font {
+    color: white; /* Font script di hero jadi putih */
+    font-size: 2.5rem;
+    margin-bottom: 0;
+}
+
+/* =================================== */
+/* 2. Bagian Doa */
+/* =================================== */
+.doa p {
+    font-size: 1.1rem;
+    max-width: 700px; /* Batasi lebar teks agar mudah dibaca */
+    margin: 0 auto 1rem auto;
+}
+
+/* =================================== */
+/* 3. Bagian Mempelai */
+/* =================================== */
+.mempelai-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* 2 kolom */
+    gap: 3rem; /* Jarak antar kolom */
+    align-items: start;
+    margin-top: 2rem;
+}
+
+.mempelai-info {
+    text-align: center;
+}
+
+.mempelai-foto {
+    width: 100%;
+    max-width: 350px;
+    height: auto;
+    object-fit: cover;
+    margin-bottom: 1.5rem;
+    border: 5px solid white;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.mempelai-info h3 {
+    font-size: 2.5rem;
+}
+
+.mempelai-info p {
+    margin-bottom: 0.5rem;
+}
+
+.ig-button {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.75rem 1.5rem;
+    background-color: #4A4A4A; /* Warna tombol abu-abu gelap */
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+    border: none; /* Untuk elemen <button> */
+    cursor: pointer; /* Untuk elemen <button> */
+    font-family: 'Playfair Display', serif; /* Samakan font */
+}
+
+.ig-button:hover {
+    background-color: #222;
+}
+
+.ig-button i {
+    margin-right: 0.5rem;
+}
+
+/* =================================== */
+/* 4. Wedding Date Divider */
+/* =================================== */
+.wedding-date-divider {
+    height: 50vh; 
+    background-image: url('assets/images/Tangal.jpg');
+    background-size: cover;
+    background-position: center;
+    /* background-attachment: scroll; <--- Pastikan ini tidak fixed */
+
+    display: flex; /* <-- Ubah dari sebelumnya */
+    flex-direction: column; /* <-- Agar konten menumpuk vertikal */
+    justify-content: center; 
+    align-items: center;
+
+    /* Tambahkan sedikit overlay gelap agar teks dan countdown lebih jelas */
+    position: relative;
+    z-index: 1; /* Agar overlay berada di belakang konten */
+}
+
+/* Ini untuk overlay gelap pada gambar background Wedding Date */
+.wedding-date-divider::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.3); /* Hitam transparan 30% */
+    z-index: -1; /* Pastikan overlay di bawah teks */
+}
+
+
+.wedding-date-divider h2 {
+    color: white;
+    font-size: 4rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
+    margin-bottom: 2rem; /* <-- Tambahkan jarak bawah ke countdown */
+}
+.countdown-container {
+    display: flex; 
+    justify-content: center; 
+    gap: 1rem; 
+    /* margin-bottom: 3rem; <--- Hapus atau ubah ini karena sudah diatur di parent */
+    font-family: 'Playfair Display', serif; 
+}
+
+.countdown-box {
+    background-color: rgba(255, 255, 255, 0.15); /* Latar PUTIH transparan 15% */
+    border: 1px solid rgba(255, 255, 255, 0.3); /* Garis tepi PUTIH transparan */
+    padding: 1rem;
+    min-width: 80px; 
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1); /* Bayangan sedikit lebih gelap */
+    border-radius: 5px; 
+}
+
+.countdown-number {
+    display: block;
+    font-size: 2.5rem; 
+    font-weight: 700;
+    color: white; /* <-- Ubah warna angka menjadi PUTIH */
+}
+
+.countdown-label {
+    display: block;
+    font-size: 0.9rem; 
+    color: rgba(255, 255, 255, 0.8); /* <-- Ubah warna label menjadi PUTIH transparan */
+    margin-top: 0.25rem;
+}
+
+/* Style jika countdown selesai */
+.countdown-container h3 {
+    font-size: 2rem; 
+    color: white; /* <-- Pastikan juga ini putih jika countdown selesai */
+}
+
+/* =================================== */
+/* 5. Bagian Jadwal */
+/* =================================== */
+
+.acara-info {
+    border-top: 1px solid #ddd;
+    border-bottom: 1px solid #ddd;
+
+    max-width: 500px; 
+    margin: 0 auto;
+}
+
+.acara-info h3 {
+    font-size: 2.5rem;
+}
+.jadwal{
+    padding-top: 4rem;
+}
+
+
+/* =================================== */
+/* 6. Bagian Galeri */
+/* =================================== */
+.galeri-grid {
+    display: grid;
+    /* Grid responsif yang canggih */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.galeri-grid img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.galeri-grid img:hover {
+    transform: scale(1.03);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* =================================== */
+/* 8. Wedding Gift (BARU) */
+/* =================================== */
+.wedding-gift {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* 2 kolom */
+    gap: 2rem;
+    align-items: center; /* Konten di tengah secara vertikal */
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+    border-top: 1px solid #eee; /* Garis pemisah tipis */
+}
+
+.gift-info-left,
+.gift-info-right {
+    text-align: center; /* Teks di tengah kolom */
+    padding: 1rem;
+}
+
+.gift-info-left h2 {
+    font-size: 3.5rem; /* Samakan dengan heading lain */
+}
+
+.gift-info-left p {
+    max-width: 400px;
+    margin: 0 auto; /* Pusatkan paragraf */
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.gift-info-right p {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Style untuk tombol "Berhasil disalin" */
+.ig-button.copied {
+    background-color: #28a745; /* Warna hijau sukses */
+}
+
+/* =================================== */
+/* 7. Footer (Terimakasih) */
+/* =================================== */
+.terimakasih {
+    height: 100vh; /* Tinggi layar penuh */
+    padding: 0;
+    color: white; 
+    
+    /* Ganti 'footer-bg.jpg' dengan nama file gambar Anda */
+    /* (Ini adalah gambar seperti yg Anda kirim, 'Screenshot 2025-11-15 111501.jpg') */
+    background-image: url('assets/images/BagianBawah(2).jpg');
+    background-size: cover;
+    background-position: center;
+    
+    /* Properti ini membuat gambar background TETAP PERMANEN */
+    background-attachment: fixed; 
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* ... sisa style ... */
+}
+
+/* Ini adalah overlay gelapnya */
+.terimakasih::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6); /* Warna hitam transparan 60% */
+    z-index: -1;
+}
+
+.footer-content {
+    max-width: 700px;
+    padding: 2rem;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+}
+
+.footer-content h2 {
+    color: white; /* Font script di footer jadi putih */
+    font-size: 4rem;
+}
+
+.footer-content p {
+    font-size: 1.1rem;
+    margin-top: 1rem;
+}
+
+/* =================================== */
+/* Style untuk Splash Screen       */
+/* =================================== */
+.splash-screen {
+    position: fixed; /* Tetap di layar */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #FDFBF5; /* Warna sama dengan body */
+    z-index: 1000; /* Tampil paling depan */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    transition: opacity 1s ease-out; /* Animasi fade-out */
+}
+
+.splash-content {
+    color: #333;
+}
+
+.splash-content p {
+    font-size: 1.25rem;
+}
+
+.splash-content h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3rem;
+    color: #282828;
+    margin: 1rem 0 2rem 0;
+}
+
+/* Kita pakai ulang style tombol IG */
+.splash-content .ig-button {
+    font-size: 1rem;
+}
+
+
+/* =================================== */
+/* Responsif (Mobile)            */
+/* =================================== */
+@media (max-width: 768px) {
+    .script-font {
+        font-size: 2.5rem;
+    }
+
+    .hero-slider .hero-text h1 {
+        font-size: 2.5rem;
+    }
+    
+    section {
+        padding: 2rem 1rem;
+    }
+
+    /* Ubah grid 2 kolom jadi 1 kolom */
+    .mempelai-grid,
+    .jadwal-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .acara-info {
+        border-left: none;
+        border-right: none;
+        border-top: 1px solid #ddd;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .wedding-date-divider h2 {
+        font-size: 3rem;
+    }
+
+    .footer-content h2 {
+        font-size: 3rem;
+    }
+
+    .splash-content h1 {
+        font-size: 2.5rem;
+    }
+}

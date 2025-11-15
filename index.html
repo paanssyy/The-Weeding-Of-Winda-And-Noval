@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>N & W</title>
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <div class="splash-screen" id="splash-screen">
+        <div class="splash-content">
+            <p>The Wedding of</p>
+            <h1>Noval Dwi Andika & Windasari</h1>
+            <button id="play-music-button" class="ig-button">
+                <i class="fas fa-envelope-open"></i> Buka Undangan
+            </button>
+        </div>
+    </div>
+
+    <audio id="background-music" src="music/Lagu.mp3" loop></audio>
+
+
+    <header class="hero-slider">
+        <div id="slide-1" class="slide"></div>
+        <div id="slide-2" class="slide"></div>
+        <div id="slide-3" class="slide"></div>
+        
+        <div class="hero-text">
+            <p class="script-font">The Wedding of</p>
+            <h1>Noval Dwi Andika <br>& <br>Windasari</h1>
+            <p>08 - 09 Desember 2025</p>
+        </div>
+    </header>
+
+    <main>
+        <section class="doa">
+            <h2 class="script-font">Assalamu'alaikum Wr. Wb.</h2>
+            <p>
+                "Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang. Sungguh, pada yang demikian itu benar-benar terdapat tanda-tanda (kebesaran Allah) bagi kaum yang berpikir."
+            </p>
+            <p><strong>(Q.S. Ar-Rum: 21)</strong></p>
+        </section>
+
+        <section class="mempelai">
+            <div class="mempelai-grid">
+                <div class="mempelai-info">
+                    <img src="assets/images/PriaSolo.JPG" alt="Mempelai Pria" class="mempelai-foto">
+                    <h3 class="script-font">Noval Dwi Andika</h3>
+                    <p>Putra dari</p>
+                    <p><strong>Bapak Muhammad Sodikin <br>& <br>Ibu Tasmiah</strong></p>
+                    <a href="https://instagram.com/nopallion12" target="_blank" class="ig-button">
+                        <i class="fab fa-instagram"></i> @noapllion12
+                    </a>
+                </div>
+                
+                <div class="mempelai-info">
+                    <img src="assets/images/SoloWnt.JPG" alt="Mempelai Wanita" class="mempelai-foto">
+                    <h3 class="script-font">Windasari</h3>
+                    <p>Putri dari</p>
+                    <p><strong>Bapak Senan <br>& <br>Ibu Kumaiyah</strong></p>
+                    <a href="https://instagram.com/wnnnddddd_" target="_blank" class="ig-button">
+                        <i class="fab fa-instagram"></i> @wnnnddddd_
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="wedding-date-divider">
+            <h2 class="script-font">Wedding Date</h2>
+            <div class="countdown-container">
+                <div class="countdown-box">
+                    <span id="days" class="countdown-number">00</span>
+                    <span class="countdown-label">Hari</span>
+                </div>
+                <div class="countdown-box">
+                    <span id="hours" class="countdown-number">00</span>
+                    <span class="countdown-label">Jam</span>
+                </div>
+                <div class="countdown-box">
+                    <span id="minutes" class="countdown-number">00</span>
+                    <span class="countdown-label">Menit</span>
+                </div>
+                <div class="countdown-box">
+                    <span id="seconds" class="countdown-number">00</span>
+                    <span class="countdown-label">Detik</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="jadwal">
+                <div class="acara-info">
+                    <h3 class="script-font">Akad Nikah</h3>
+                    <p><strong>Selasa, 09 Desember 2025</strong></p>
+                    <p>08.00 - Selesai WIB</p>
+                    <p>Jl. Abdillah No 116 Gg IV, Genitri, Tirtomoyo, Pakis, Malang</p>
+                    <p>Masjid Istiqlal, Jakarta Pusat</p>
+                </div>
+                
+            </div>
+        </section>
+
+        <section class="galeri">
+            <h2 class="script-font">Gallery Photo</h2>
+            <div class="galeri-grid">
+                <img src="assets/images/Berdua(2).JPG" alt="Galeri 1">
+                <img src="assets/images/berdua4.jpg" alt="Galeri 3">
+                <img src="assets/images/Berdua.JPG" alt="Galeri 2">
+            </div>
+        </section>
+
+        <section class="wedding-gift">
+            <div class="gift-info-left">
+                <h2 class="script-font">Wedding Gift</h2>
+                <p>Kehadiran Bapak/Ibu/Saudara/i adalah hadiah terbaik bagi kami, tetapi jika ingin memberikan lebih.</p>
+            </div>
+            
+            <div class="gift-info-right">
+                <p><strong>Noval Dwi Andika</strong></p>
+                <p>Mandiri - <span id="nomor-rekening">1440026536513</span></p>
+                
+                <button id="copy-rekening-button" class="ig-button">
+                    <i class="fas fa-copy"></i> SALIN NOMOR REKENING
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="terimakasih">
+        <div class="footer-content">
+            <h2 class="script-font">Terimakasih</h2>
+            <p>Merupakan suatu kehormatan dan kebahagiaan bagi kami, apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu kepada kami.</p>
+            <p>Atas kehadiran dan doa restunya kami ucapkan terima kasih.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
